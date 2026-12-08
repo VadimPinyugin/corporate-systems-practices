@@ -1,0 +1,30 @@
+# Maven and Java build output
+**/target/
+*.class
+
+# Local tools and runtime data
+/.tools/
+/модули/
+/практики/
+/Вопросы на экзамен 2026.docx
+**/data/
+**/artemis-data/
+*.log
+
+# IDE settings
+.idea/
+.vscode/
+*.iml
+.classpath
+.project
+.settings/
+
+# Local configuration and secrets
+.env
+.env.*
+application-local.properties
+application-secret.properties
+
+# Operating system files
+.DS_Store
+Thumbs.db

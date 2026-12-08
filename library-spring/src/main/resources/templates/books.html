@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="ru" xmlns:th="https://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Книги · Библиотечный каталог</title>
+    <link rel="stylesheet" th:href="@{/assets/app.css}">
+</head>
+<body>
+<header><a th:href="@{/}">Библиотечный каталог</a><nav><a class="active" th:href="@{/books}">Книги</a><a th:href="@{/categories}">Категории</a></nav></header>
+<main>
+    <h1>Книги</h1>
+    <p class="notice success" th:if="${success}" th:text="${success}"></p>
+    <p class="notice error" th:if="${error}" th:text="${error}"></p>
+    <p class="notice error" th:if="${#lists.isEmpty(categories)}">Сначала создайте хотя бы одну категорию.</p>
+    <section class="grid">
+        <form class="panel" method="post" th:object="${book}"
+              th:action="${book.id == null} ? @{/books} : @{/books/{id}(id=${book.id})}">
+            <h2 th:text="${book.id == null} ? 'Новая книга' : 'Изменить книгу'"></h2>
+            <label>Название<input th:field="*{title}" maxlength="200" required></label>
+            <p class="field-error" th:if="${#fields.hasErrors('title')}" th:errors="*{title}"></p>
+            <label>Автор<input th:field="*{authorName}" maxlength="150" required></label>
+            <p class="field-error" th:if="${#fields.hasErrors('authorName')}" th:errors="*{authorName}"></p>
+            <label>ISBN<input th:field="*{isbn}" maxlength="17" required></label>
+            <p class="field-error" th:if="${#fields.hasErrors('isbn')}" th:errors="*{isbn}"></p>
+            <label>Год издания<input type="number" th:field="*{publishedYear}" min="1450" max="2100" required></label>
+            <p class="field-error" th:if="${#fields.hasErrors('publishedYear')}" th:errors="*{publishedYear}"></p>
+            <label>Категория<select th:field="*{categoryId}" required th:disabled="${#lists.isEmpty(categories)}"><option value="">Выберите категорию</option><option th:each="item : ${categories}" th:value="${item.id}" th:text="${item.name}"></option></select></label>
+            <p class="field-error" th:if="${#fields.hasErrors('categoryId')}" th:errors="*{categoryId}"></p>
+            <button type="submit" th:disabled="${#lists.isEmpty(categories)}" th:text="${book.id == null} ? 'Добавить' : 'Сохранить'"></button>
+            <a class="link-button" th:if="${book.id != null}" th:href="@{/books}">Отмена</a>
+        </form>
+        <section class="panel"><h2>Список книг</h2>
+            <p th:if="${#lists.isEmpty(books)}">Книг пока нет.</p>
+            <table th:unless="${#lists.isEmpty(books)}"><thead><tr><th>Название</th><th>Автор</th><th>ISBN</th><th>Год</th><th>Категория</th><th>Действия</th></tr></thead><tbody>
+            <tr th:each="item : ${books}"><td th:text="${item.title}"></td><td th:text="${item.authorName}"></td><td th:text="${item.isbn}"></td><td th:text="${item.publishedYear}"></td><td th:text="${item.category.name}"></td><td class="row-actions"><a th:href="@{/books/{id}/edit(id=${item.id})}">Изменить</a><form method="post" th:action="@{/books/{id}/delete(id=${item.id})}"><button class="danger" type="submit">Удалить</button></form></td></tr>
+            </tbody></table>
+        </section>
+    </section>
+</main>
+</body>
+</html>
