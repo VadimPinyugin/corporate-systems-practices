@@ -63,9 +63,14 @@ $env:SPRING_MAIL_PROPERTIES_MAIL_SMTP_AUTH = 'true'
 $env:SPRING_MAIL_PROPERTIES_MAIL_SMTP_STARTTLS_ENABLE = 'true'
 $env:APP_NOTIFICATIONS_ENABLED = 'true'
 $env:APP_NOTIFICATION_RECIPIENTS = 'recipient1@example.com,recipient2@example.com'
+$env:APP_NOTIFICATION_FROM = 'your-login@example.com'
 java -jar target\library-spring-jms.jar
 ```
 
-После настройки удалите тестовую книгу через веб-интерфейс или `DELETE /api/books/{id}`. Тема доставит одно и то же сообщение аудитору и обработчику уведомлений; последний отправит письмо. Не добавляйте реальные пароли в `application.properties` или исходный код.
+`APP_NOTIFICATION_FROM` должен содержать полный адрес ящика SMTP-отправителя. После настройки удалите тестовую книгу через веб-интерфейс или `DELETE /api/books/{id}`. Тема доставит одно и то же сообщение аудитору и обработчику уведомлений; последний отправит письмо. Не добавляйте реальные пароли в `application.properties` или исходный код.
+
+Для Яндекс Почты в проверенном варианте использовались `smtp.yandex.ru`, порт `465`, `SPRING_MAIL_PROPERTIES_MAIL_SMTP_SSL_ENABLE=true` и `SPRING_MAIL_PROPERTIES_MAIL_SMTP_STARTTLS_ENABLE=false`. Логин SMTP может отличаться от полного адреса, поэтому полный адрес отправителя нужно всегда указывать отдельно в `APP_NOTIFICATION_FROM`.
 
 В `../../evidence/practice-4/02-jms-consumers.png` показано, что событие удаления книги получено обоими потребителями: `AuditMessageListener` и `NotificationMessageListener`. В зафиксированном запуске почта отключена, поэтому второй обработчик корректно записал это в журнал, не пытаясь отправить письмо.
+
+Реальная доставка после настройки Яндекс SMTP подтверждена скриншотом `../../evidence/practice-4/03-email-delivery.png`.

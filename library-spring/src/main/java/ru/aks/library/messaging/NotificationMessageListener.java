@@ -20,14 +20,17 @@ public class NotificationMessageListener {
     private final ObjectProvider<JavaMailSender> mailSender;
     private final boolean enabled;
     private final String[] recipients;
+    private final String sender;
 
     public NotificationMessageListener(ChangeMessageReader messageReader, ObjectProvider<JavaMailSender> mailSender,
                                        @Value("${app.notifications.enabled:false}") boolean enabled,
-                                       @Value("${app.notifications.recipients:}") String recipients) {
+                                       @Value("${app.notifications.recipients:}") String recipients,
+                                       @Value("${app.notifications.from:${spring.mail.username:}}") String sender) {
         this.messageReader = messageReader;
         this.mailSender = mailSender;
         this.enabled = enabled;
         this.recipients = StringUtils.commaDelimitedListToStringArray(recipients);
+        this.sender = sender;
     }
 
     @JmsListener(destination = "${app.jms.topic}", containerFactory = "topicListenerContainerFactory")
@@ -44,12 +47,13 @@ public class NotificationMessageListener {
         if (message.operation() != ChangeOperation.DELETE || !"BOOK".equals(message.entityType())) {
             return;
         }
-        if (!enabled || recipients.length == 0 || mailSender.getIfAvailable() == null) {
+        if (!enabled || recipients.length == 0 || !StringUtils.hasText(sender) || mailSender.getIfAvailable() == null) {
             LOG.info("Notification event: BOOK#{} was deleted; SMTP notification is disabled", message.entityId());
             return;
         }
 
         SimpleMailMessage email = new SimpleMailMessage();
+        email.setFrom(sender);
         email.setTo(recipients);
         email.setSubject("Удалена книга из библиотечного каталога");
         email.setText("Удалена книга с id=" + message.entityId() + ".\nВремя: " + message.occurredAt()
