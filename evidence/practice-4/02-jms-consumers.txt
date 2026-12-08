@@ -1,0 +1,2 @@
+2026-12-08T12:43:30.698+04:00  INFO 19504 --- [library-spring] [ntContainer#1-1] r.a.l.m.NotificationMessageListener      : Notification event: BOOK#9 was deleted; SMTP notification is disabled
+2026-12-08T12:43:30.701+04:00  INFO 19504 --- [library-spring] [ntContainer#0-1] r.a.l.messaging.AuditMessageListener     : JMS audit: DELETE BOOK#9

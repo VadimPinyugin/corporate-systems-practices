@@ -1,0 +1,10 @@
+ id | operation | entity_type | entity_id |                                                                          details                                                                           
+----+-----------+-------------+-----------+------------------------------------------------------------------------------------------------------------------------------------------------------------
+  9 | CREATE    | CATEGORY    |         7 | {"name":"REST JSON category","description":"Создана JSON POST"}
+ 10 | UPDATE    | CATEGORY    |         7 | {"name":"REST XML category","description":"Изменена XML PUT"}
+ 11 | CREATE    | BOOK        |         9 | {"title":"REST XML book","authorName":"Тестовый автор","isbn":"978-5-00000-333-3","publishedYear":2026,"categoryId":7,"categoryName":"REST XML category"}
+ 12 | UPDATE    | BOOK        |         9 | {"title":"REST JSON book","authorName":"Тестовый автор","isbn":"978-5-00000-333-3","publishedYear":2026,"categoryId":7,"categoryName":"REST XML category"}
+ 13 | DELETE    | BOOK        |         9 | {"title":"REST JSON book","authorName":"Тестовый автор","isbn":"978-5-00000-333-3","publishedYear":2026,"categoryId":7,"categoryName":"REST XML category"}
+ 14 | DELETE    | CATEGORY    |         7 | {"name":"REST XML category","description":"Изменена XML PUT"}
+(6 rows)
+

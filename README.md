@@ -20,6 +20,8 @@
 - `library-spring/PRACTICE_3_REST.md`
 - `library-spring/PRACTICE_4_JMS.md`
 
+Результаты запуска и скриншоты находятся в `evidence/README.md`.
+
 ## Требования для проверки
 
 - JDK 21

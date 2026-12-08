@@ -11,6 +11,18 @@
 | Запуск | Обычно требуется совместимый Jakarta EE-сервер | Встроенный Tomcat упакован в JAR | Одна команда `java -jar` |
 | Дальнейшее развитие | Подходит для Jakarta EE-стека | Естественно дополняет Spring MVC и Spring Data JPA | Выбран Spring REST |
 
+## Запуск
+
+Подготовьте базу данных по инструкции из `PRACTICE_2.md`, затем один раз выполните миграцию `database/04-jms-audit.sql`, как указано в `PRACTICE_4_JMS.md`. Исходный код проекта развивается последовательно, поэтому итоговый JAR включает REST API этой работы.
+
+```powershell
+cd library-spring
+mvn clean package
+java -jar target\library-spring-jms.jar
+```
+
+Приложение доступно по адресу `http://localhost:8081/`.
+
 ## API
 
 Базовый адрес: `http://localhost:8081/api`.
@@ -103,3 +115,5 @@ XML-ответы содержат инструкцию вида:
 ```
 
 Она добавляется после XML-декларации и до корневого элемента. Статические файлы `books.xsl`, `book.xsl`, `categories.xsl` и `category.xsl` находятся в `src/main/resources/static/xsl`. Они отображают данные в HTML и дают ссылки на связанные сущности и их списки.
+
+Локальная проверка JSON и XML, включая XSL-навигацию, зафиксирована в `../../evidence/practice-3/`.
